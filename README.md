@@ -37,6 +37,7 @@ docker compose up --build
 - **按顺序拆装**：`整机 → 拆开护罩 → 查看叶轮`，护罩像铰链门一样朝右翻开。合回整机后仍可继续旋转。
 - **数叶片**：开罩后叶轮进入特写，叶片根数按实际模型渲染（A=6、B=7），从正面和背面都数得清（泵体做了剖切）。
 - **读说明/换泵**：右侧是当前水泵的外部特征、铭牌、叶轮规格；切换水泵时先前的迟到资料不会替换画面。
+- **随视角的铭牌特写**：正面（朝向 0°，青底 `P17`/换版 `P19`）与背面（朝向 180°，酒红底 `P71`/换版 `P79`）各有两版图，末位字符只有放大精细图才能分清。点“铭牌特写”或“转到正面/背面”进入瓦片式特写：未开特写不请求任何铭牌图像；只看一面时另一面的高精图零传输；快速翻面/换版有 generation 令牌与拉式重绘保护，旧图永远不会冒充当前面；可沿同一面拖动或用“左端编号末位 / 右端检修标记”在两端间往返，回访走内存缓存、零重新下载；“返回整机”后转盘保持在刚核对的朝向。另附一张 4096×1024 合成密集铭牌（两端各一个目标），用于瓦片字节预算与单处/两端往返对比。`?case=4` 保留题目复现样本的按钮与 id（`#front/#back/#zoom/#zoom-out/#issue-2/#plate`）。
 
 ## 验证方式
 
@@ -45,8 +46,13 @@ docker compose up --build
 ```sh
 npm run build
 node tools/serve.mjs --port 8765 --dir release      # 终端 A
-node tests/verify.mjs                                # 终端 B（Playwright + CDP 限速）
+node tests/verify.mjs                                # 终端 B（Playwright + CDP 限速，拆装/叶轮 29 项）
+node tests/verify-plates.mjs                         # 终端 B（铭牌特写专项 40+ 项，同条件新会话）
+# 或一条命令依次跑两套：
+npm run verify:all
 ```
+
+铭牌专项也可直接用 npm 脚本：`npm run verify:plates`（脚本内用绝对路径加载全局 Playwright 与本机 Chromium）。结果写入 `docs/plate-verification.json`，关键画面写入 `docs/shots/plate-*.png`，汇总见 `docs/plate-verification-summary.md`。
 
 `tests/verify.mjs` 会：
 
@@ -75,6 +81,17 @@ node tests/verify.mjs                                # 终端 B（Playwright + C
 
 > 注：CI 中的 Chromium 用 SwiftShader 软件渲染，WebGL2 首次建上下文偶尔会阻塞主线程约 2 s。为避免这一 CI 抖动影响验收，程序在**拿到第一台泵的整机资料之后**才建 GL 上下文（把软件建上下文的阻塞挪到资料已到之后），因此首帧稳定在 ~1 s。真实展厅 GPU 上建上下文只需几毫秒。
 
+### 铭牌特写专项实测结论（5 Mbps / 100 ms，空缓存，每场景新 Chromium 会话，41/41 通过）
+
+`npm run verify:plates`（报告 `docs/plate-verification.json`、汇总 `docs/plate-verification-summary.md`、截图 `docs/shots/plate-01..14-*.png`）在最终构建上实测：
+
+- **主流程达标**：正面远看（0°）→ 转到背面（180°）→ 放大，背面 R1 编号 **P71** 在 **371 ms** 内从实际画面读清（各轮运行 192–496 ms，均 < 1 s）；换 R2 背面 **P79**（423 ms）、切正面 R2 **P19**（215 ms）；`#zoom-out` 返回整机后朝向为正面 0°，返回记录与界面一致。截图逐张复核了实际字形、当前部件（铭牌 partId=7）与图版。
+- **未开特写不取高精图 / 只看一面不传另一面**：打开特写前铭牌图像请求为 0（仅预热 ~9 KiB 清单元数据）；主弹窗只看正面并切两版时，背面图像响应与请求均为 **0 B / 0 个**，正面仅取 `R1-front.png`（3.8 KiB）与 `R2-front.png`（5.0 KiB）；`?case=4` 主流程放大背面时本次只取 `R1-back.png`（3.8 KiB）。
+- **快速翻面不拿旧图冒充**：用带 250 ms 延迟的 `R2-back.png` 制造竞争（背面请求在途时 120 ms 内切回正面），最终画面始终是当前文档（像素底色核对：正面青 `[9,39,51]`、背面酒红 `[84,35,51]`）；七连快速正/背/换版后停在背面 R2 = **P79**，无挂起请求、无页面错误。机制是 generation 令牌 + 每帧按当前文档拉式重绘 + 读清令牌校验。
+- **合成大图字节预算**：4096×1024 密集铭牌（两端目标，16 张全清瓦片合计 514.7 KiB）单处查看左端末位时，首次读清实收 **97.9–153.9 KiB = 完整清晰图的 19.0%–29.9%**（取决于并行瓦片/预览到位时刻，阈值 50%），所需全清瓦片 1/16；整图适配到 1024/768 平板宽度时目标框仅约 24–35 px 高（字形更小），密集小字不可读；定位后瓦片原生分辨率清晰（末位 `7`、右端“检修合格”印章）。
+- **单处 vs 两端往返**：同一张图两端来回（按钮定位 + 真实拖动扫掠）累计收到完整瓦片集 + 预览 **570.7 KiB / 17 个响应**；已访问端点的瓦片（`tile-c0-r0`、`tile-c7-r1`）再次返回时**零重新请求**（最终轮两个回程路段均为 0 新请求，内存 `ImageBitmap` 缓存），路段新增字节只来自沿途首次进入视口的瓦片；各段读清等待、请求数、累计量均逐条记录在 JSON 中。拖动扫掠实际到达右端（图像中心 x=3513）与左端（x=583）。
+- 同一最终产物上原有 `tests/verify.mjs` 复跑 **29/29 通过**（首帧 817 ms），铭牌功能未影响拆装/叶轮流程。
+
 ## 资源预算与加载策略
 
 - 运行时只加载**当前水泵**的整机片段（`A-home.bin` / `B-home.bin`，约 40–44 KiB），首帧后异步预取**当前水泵**的叶轮片段（约 17–21 KiB）。
@@ -84,7 +101,7 @@ node tests/verify.mjs                                # 终端 B（Playwright + C
 
 ## 资产与来源
 
-`data/source/` 保留了题目样本 `fixture.zip` 中的网格与铭牌图，用来核对外观比例（叶轮为 37 个角度台阶的环状结构、护罩直径约 0.68）。运行时的几何在 `data/pumps.json` 定义、经 `tools/bake-assets.mjs` 离线烘焙成紧凑二进制（`public/assets/*.bin`），详见 `docs/ASSET-NOTES.md`。重新烘焙：`npm run bake`。
+`data/source/` 保留了题目样本 `fixture.zip` 中的网格与铭牌图，用来核对外观比例（叶轮为 37 个角度台阶的环状结构、护罩直径约 0.68）。运行时的几何在 `data/pumps.json` 定义、经 `tools/bake-assets.mjs` 离线烘焙成紧凑二进制（`public/assets/*.bin`），详见 `docs/ASSET-NOTES.md`。铭牌特写资产（四枚样本铭牌 + 4096×1024 合成大图的 16 张瓦片与清单 `public/plates/plates.json`）由 `tools/make_plate_assets.py` 生成，生成物随仓库发布、Docker 构建无需 Python；重新生成方式见 `docs/ASSET-NOTES.md`。重新烘焙：`npm run bake`；重新生成铭牌：`.venv/bin/python tools/make_plate_assets.py`。
 
 ```sh
 npm run typecheck    # 严格 TypeScript 检查

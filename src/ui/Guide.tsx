@@ -8,6 +8,9 @@ interface Props {
   onStep(step: 0 | 1 | 2): void;
   onSelectPump(id: "A" | "B"): void;
   onNudge(delta: number): void;
+  onFace(face: "front" | "back"): void;
+  onOpenPlate(): void;
+  showPlateEntry?: boolean;
 }
 
 const STEPS = [
@@ -16,7 +19,7 @@ const STEPS = [
   { step: 2 as const, key: "study", short: "查看叶轮" },
 ];
 
-export function Guide({ exhibit, view, busy, onStep, onSelectPump, onNudge }: Props) {
+export function Guide({ exhibit, view, busy, onStep, onSelectPump, onNudge, onFace, onOpenPlate, showPlateEntry = true }: Props) {
   const [modelEcho, setModelEcho] = useState<string>();
 
 
@@ -29,6 +32,7 @@ export function Guide({ exhibit, view, busy, onStep, onSelectPump, onNudge }: Pr
 
   if (!exhibit) return <div className="guide placeholder" />;
   const step = view.displayed.step;
+  const plateFace: "front" | "back" = Math.cos(view.angle) >= 0 ? "front" : "back";
 
   return (
     <section className="guide">
@@ -81,6 +85,21 @@ export function Guide({ exhibit, view, busy, onStep, onSelectPump, onNudge }: Pr
         </div>
         <button type="button" className="rotate" data-testid="nudge-right" aria-label="向右转"
           onClick={() => onNudge(Math.PI / 6)}>⟳</button>
+      </div>
+
+      <div className="face-row" role="group" aria-label="铭牌视角">
+        <button type="button" className={`face-btn ${plateFace === "front" ? "is-active" : ""}`}
+          data-testid="face-front" aria-pressed={plateFace === "front"}
+          onClick={() => onFace("front")}>转到正面</button>
+        <button type="button" className={`face-btn ${plateFace === "back" ? "is-active" : ""}`}
+          data-testid="face-back" aria-pressed={plateFace === "back"}
+          onClick={() => onFace("back")}>转到背面</button>
+        {showPlateEntry && (
+          <button type="button" className="plate-entry-btn" data-testid="plate-open"
+            onClick={onOpenPlate}>
+            🔍 铭牌特写 · 当前{plateFace === "front" ? "正面" : "背面"}
+          </button>
+        )}
       </div>
     </section>
   );

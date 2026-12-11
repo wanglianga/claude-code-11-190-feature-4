@@ -22,6 +22,9 @@ function arg(name, fallback) {
   return fallback;
 }
 const port = Number(arg("port", "8765")) || 8765;
+// Default to all interfaces so the same script works behind Docker's published
+// port mapping (compose maps 8765:8765); 127.0.0.1 access still works locally.
+const host = arg("host", "0.0.0.0");
 const dir = path.resolve(root, arg("dir", "release"));
 
 const MIME = {
@@ -31,14 +34,21 @@ const MIME = {
   ".json": "application/json; charset=utf-8",
   ".bin": "application/octet-stream",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
 };
 
 function delayFor(name) {
-  // fixture semantics: B material has extra transfer time; also its rear plate
+  // Fixture sample_host.py semantics: B material has extra transfer time; the
+  // revised rear plate image also carries an extra wait so the rapid-flip race
+  // is reproducible. Plate tiles themselves are served immediately; the CDP
+  // 5 Mbps / 100 ms profile in tests supplies the network conditions.
   if (name.startsWith("B-") && name.endsWith(".bin")) return 320;
   if (name === "B-impeller.bin") return 380;
+  if (name === "R2-back.png") return 250;
   return 0;
 }
 
@@ -94,6 +104,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`serving ${dir} at http://127.0.0.1:${port}/`);
+server.listen(port, host, () => {
+  console.log(`serving ${dir} at http://${host}:${port}/`);
 });

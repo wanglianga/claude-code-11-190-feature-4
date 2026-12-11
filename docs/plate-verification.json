@@ -1,0 +1,863 @@
+{
+  "task": "nameplate-view-closeup",
+  "generatedAt": "2026-12-11T03:06:08.354Z",
+  "baseUrl": "http://127.0.0.1:8765/",
+  "conditions": {
+    "session": "fresh BrowserContext per scenario, cache disabled via CDP",
+    "network": "5 Mbps download / 1 Mbps upload / 100 ms RTT (CDP Network.emulateNetworkConditions)",
+    "browser": "Playwright bundled Chromium, SwiftShader",
+    "viewports": [
+      "1280x900",
+      "1024x768",
+      "768x1024"
+    ]
+  },
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "A0 启动后停在正面（angle≈0）",
+      "ok": true,
+      "detail": "angle=0.000"
+    },
+    {
+      "name": "A1 未打开特写时无铭牌高精图请求",
+      "ok": true,
+      "detail": "plate image responses=0, session image requests=0（目录 已预热元数据）"
+    },
+    {
+      "name": "A2 转到背面后朝向≈180°",
+      "ok": true,
+      "detail": "norm=3.133 angle=3.133"
+    },
+    {
+      "name": "A3 放大后 1 秒内背面 R1 编号读清",
+      "ok": true,
+      "detail": "clear wait=371 ms（轮询墙钟 233 ms）"
+    },
+    {
+      "name": "A4 读清的是当前背面 + R1 图版 + P71",
+      "ok": true,
+      "detail": "sample-back-R1 · 叶轮护罩铭牌 · R1 · 编号 P71"
+    },
+    {
+      "name": "A5 本次只取得背面 R1 图像（无正面/他版完整图）",
+      "ok": true,
+      "detail": "responses=[R1-back.png 3803B]"
+    },
+    {
+      "name": "A6 换版后背面 R2 末位字符读清（P79，≤1s）",
+      "ok": true,
+      "detail": "wait=423 ms"
+    },
+    {
+      "name": "A7 R2 背面字形身份正确（P79）",
+      "ok": true,
+      "detail": "sample-back-R2 code=P79 last=9"
+    },
+    {
+      "name": "A8 切到正面 R2 读清（P19）且整机转回 0°",
+      "ok": true,
+      "detail": "front-R2 wait=215 ms, angleNorm=0.021"
+    },
+    {
+      "name": "A9 正面 R2 字形身份正确（P19）",
+      "ok": true,
+      "detail": "sample-front-R2 code=P19"
+    },
+    {
+      "name": "A10 返回整机后朝向为正面 0°",
+      "ok": true,
+      "detail": "angle=0.000 norm=0.000 returnRecord={\"face\":\"front\",\"docKey\":\"sample-front-R2\"} ui=\"0°（front）\""
+    },
+    {
+      "name": "A11 会话无页面错误",
+      "ok": true,
+      "detail": "no pageerror"
+    },
+    {
+      "name": "B0 主界面未开特写时无铭牌图像",
+      "ok": true,
+      "detail": "0 image responses"
+    },
+    {
+      "name": "B1 主弹窗按当前正面打开 R1 并读清 P17（≤1s）",
+      "ok": true,
+      "detail": "wait=586 ms, sample-front-R1/P17/part7"
+    },
+    {
+      "name": "B2 正面换 R2 读清 P19",
+      "ok": true,
+      "detail": "wait=399 ms code=P19"
+    },
+    {
+      "name": "B3 只看正面时另一面（背面）高精图零传输",
+      "ok": true,
+      "detail": "back responses=0 (0B), back requests=0; 已取得=[R1-front.png, R2-front.png]"
+    },
+    {
+      "name": "B4 正面取得的两版图像字节有计量",
+      "ok": true,
+      "detail": "R1-front.png=3868B, R2-front.png=5011B"
+    },
+    {
+      "name": "B5 返回整机且朝向保持正面",
+      "ok": true,
+      "detail": "return={\"face\":\"front\",\"docKey\":\"sample-front-R2\"} angle=0.000"
+    },
+    {
+      "name": "B6 无页面错误",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "C0 初始正面 R1 读清",
+      "ok": true,
+      "detail": "294 ms P17"
+    },
+    {
+      "name": "C1 正面切 R2（P19）",
+      "ok": true,
+      "detail": "124 ms"
+    },
+    {
+      "name": "C2 竞争后最终画面仍是正面 R2（P19，未被迟到背面覆盖）",
+      "ok": true,
+      "detail": "clear=true doc=sample-front-R2 lastDraw=sample-front-R2 bg=[9,39,51](teal-front) R2-back arrived=true"
+    },
+    {
+      "name": "C3 快速连续翻面后身份=背面 R2（P79）且无挂起请求",
+      "ok": true,
+      "detail": "final=sample-back-R2/P79 lastDraw=sample-back-R2 loading=0 clearWait=194"
+    },
+    {
+      "name": "C4 实际画面底色为背面酒红（像素核对当前面）",
+      "ok": true,
+      "detail": "center grid avg=[84,35,51] → maroon-back"
+    },
+    {
+      "name": "C5 竞争/连翻全程无页面错误",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "D1 合成大图左端编号末位首次读清",
+      "ok": true,
+      "detail": "wait=581 ms wall=495 required=[tile-c0-r0.jpg]"
+    },
+    {
+      "name": "D2 单处首次读清图像 ≤ 该面完整清晰图的 1/2",
+      "ok": true,
+      "detail": "已收 153.9 KiB / 完整清晰 514.7 KiB = 29.9%"
+    },
+    {
+      "name": "D3 首次读清所需全清瓦片数 ≤ 总数一半（≤8/16）",
+      "ok": true,
+      "detail": "required full tiles=1（grid 16）"
+    },
+    {
+      "name": "D4 目标即左端编号末位（期望 7，瓦片 c0r0）",
+      "ok": true,
+      "detail": "targets=[[\"code-last\",\"7\",{\"x\":310,\"y\":240,\"w\":169,\"h\":174}],[\"service-mark\",\"检修合格\",{\"x\":3612,\"y\":536,\"w\":448,\"h\":448}]]"
+    },
+    {
+      "name": "D5 单处查看实际网络图像量与计量一致且远小于整面",
+      "ok": true,
+      "detail": "network images so far=preview.jpg=56.0KiB + tile-c0-r0.jpg=49.9KiB + tile-c1-r0.jpg=48.0KiB = 153.9 KiB"
+    },
+    {
+      "name": "D6 平板宽 1024 整图适配后两个目标均小于可读尺寸（末位字形≈28px 级）",
+      "ok": true,
+      "detail": "{\"width\":1024,\"fitScale\":0.1397,\"css\":{\"w\":572.1875,\"h\":351.265625},\"codeLastScreenPx\":{\"w\":24,\"h\":24},\"serviceMarkScreenPx\":{\"w\":63,\"h\":63}}"
+    },
+    {
+      "name": "D7 平板宽 768 整图适配后目标更小（密集小字不可读）",
+      "ok": true,
+      "detail": "{\"width\":768,\"fitScale\":0.2002,\"codeLastScreenH\":35,\"serviceMarkScreenH\":90}"
+    },
+    {
+      "name": "E0 首查左端读清",
+      "ok": true,
+      "detail": "576 ms"
+    },
+    {
+      "name": "E-R1-right service-mark 读清并记录回访请求",
+      "ok": true,
+      "detail": "wait=1693 ms; 网络新请求=6; 应用新请求=6; 新增=212.4KiB [tile-c7-r1.jpg:55270,tile-c0-r1.jpg:61632,tile-c1-r1.jpg:58672,tile-c6-r0.jpg:11841,tile-c7-r0.jpg:17941,tile-c6-r1.jpg:12191]"
+    },
+    {
+      "name": "E-L2-left-return code-last 读清并记录回访请求",
+      "ok": true,
+      "detail": "wait=504 ms; 网络新请求=0; 应用新请求=0; 新增=0.0KiB [无]"
+    },
+    {
+      "name": "E-R2-right-return service-mark 读清并记录回访请求",
+      "ok": true,
+      "detail": "wait=502 ms; 网络新请求=0; 应用新请求=0; 新增=0.0KiB [无]"
+    },
+    {
+      "name": "E5 再次返回左端：末位瓦片走内存缓存、零重新下载",
+      "ok": true,
+      "detail": "L2 new files=[无] app=[无]"
+    },
+    {
+      "name": "E6 再次返回右端：检修标记瓦片走内存缓存、零重新下载",
+      "ok": true,
+      "detail": "R2 new files=[无] app=[无]"
+    },
+    {
+      "name": "E7 真实拖动沿同一面划到右端再划回：到达两端、无挂起、瓦片均已缓存",
+      "ok": true,
+      "detail": "right sweep={\"gestures\":1,\"centerX\":3513}; left sweep={\"gestures\":4,\"centerX\":583}; cache right=11 left=17; loading=0"
+    },
+    {
+      "name": "E8 两端来回累计图像量已记录",
+      "ok": true,
+      "detail": "audit 累计 570.7 KiB / 17 个响应；全会话 579.8 KiB"
+    },
+    {
+      "name": "E9 无页面错误",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "comparison": {
+    "single": {
+      "firstClearWaitMs": 580.5,
+      "wallMs": 495,
+      "bytesAtClear": 157593,
+      "fullClearBytes": 527075,
+      "ratioAtClear": 0.299,
+      "networkImageBytesByClearWindow": 157593,
+      "requiredTiles": [
+        "tile-c0-r0.jpg"
+      ],
+      "tabletFit": {
+        "w1024": {
+          "width": 1024,
+          "fitScale": 0.1397,
+          "css": {
+            "w": 572.1875,
+            "h": 351.265625
+          },
+          "codeLastScreenPx": {
+            "w": 24,
+            "h": 24
+          },
+          "serviceMarkScreenPx": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        "w768": {
+          "width": 768,
+          "fitScale": 0.2002,
+          "codeLastScreenH": 35,
+          "serviceMarkScreenH": 90
+        }
+      }
+    },
+    "pingpong": {
+      "legs": [
+        {
+          "leg": "L1-left-first",
+          "target": "code-last",
+          "clearWaitMs": 575.7000000029802,
+          "wallMs": 491,
+          "bytesAtClear": 157593,
+          "newImageRequests": 0,
+          "newImageBytes": 0
+        },
+        {
+          "leg": "R1-right",
+          "target": "service-mark",
+          "clearWaitMs": 1693,
+          "wallMs": 1701,
+          "bytesAtClear": 333167,
+          "newImageRequests": 6,
+          "newAppRequests": 6,
+          "newImageBytes": 217547,
+          "newFiles": [
+            "tile-c7-r1.jpg:55270",
+            "tile-c0-r1.jpg:61632",
+            "tile-c1-r1.jpg:58672",
+            "tile-c6-r0.jpg:11841",
+            "tile-c7-r0.jpg:17941",
+            "tile-c6-r1.jpg:12191"
+          ],
+          "appNewKeys": [
+            "audit-dense/tile-c7-r1.jpg:ok",
+            "audit-dense/tile-c0-r1.jpg:ok",
+            "audit-dense/tile-c1-r1.jpg:ok",
+            "audit-dense/tile-c6-r0.jpg:ok",
+            "audit-dense/tile-c7-r0.jpg:ok",
+            "audit-dense/tile-c6-r1.jpg:ok"
+          ]
+        },
+        {
+          "leg": "L2-left-return",
+          "target": "code-last",
+          "clearWaitMs": 504.19999999552965,
+          "wallMs": 584,
+          "bytesAtClear": 375140,
+          "newImageRequests": 0,
+          "newAppRequests": 0,
+          "newImageBytes": 0,
+          "newFiles": [],
+          "appNewKeys": []
+        },
+        {
+          "leg": "R2-right-return",
+          "target": "service-mark",
+          "clearWaitMs": 501.8999999985099,
+          "wallMs": 531,
+          "bytesAtClear": 375140,
+          "newImageRequests": 0,
+          "newAppRequests": 0,
+          "newImageBytes": 0,
+          "newFiles": [],
+          "appNewKeys": []
+        }
+      ],
+      "dragSweeps": {
+        "right": {
+          "gestures": 1,
+          "centerX": 3513
+        },
+        "left": {
+          "gestures": 4,
+          "centerX": 583
+        }
+      },
+      "cumulativeAppBytes": 593693,
+      "cumulativeAuditBytes": 584430,
+      "cumulativeNetworkImageBytes": 584430,
+      "cumulativeNetworkImageRequests": 17,
+      "cacheSizeAtEnd": 17,
+      "drag": {
+        "rightCacheSize": 11,
+        "leftCacheSize": 17
+      }
+    }
+  },
+  "sessions": [
+    {
+      "name": "A-literal-flow",
+      "pageErrors": [],
+      "plateImageResponses": [
+        {
+          "file": "R1-back.png",
+          "url": "plates/sample/R1-back.png",
+          "bytes": 3803,
+          "status": 200
+        },
+        {
+          "file": "R2-back.png",
+          "url": "plates/sample/R2-back.png",
+          "bytes": 5363,
+          "status": 200
+        },
+        {
+          "file": "R2-front.png",
+          "url": "plates/sample/R2-front.png",
+          "bytes": 5011,
+          "status": 200
+        }
+      ],
+      "plateImageRequests": [
+        "R1-back.png",
+        "R2-back.png",
+        "R2-front.png"
+      ],
+      "clickToClearMs": {
+        "backR1": 370.79999999701977,
+        "backR2": 422.59999999403954,
+        "frontR2": 215.09999999403954
+      },
+      "returnOrientation": {
+        "angle": 0,
+        "face": "front",
+        "ui": "0°（front）"
+      },
+      "clickAtWall": 1796958150231
+    },
+    {
+      "name": "B-front-only",
+      "pageErrors": [],
+      "plateImageResponses": [
+        {
+          "file": "R1-front.png",
+          "url": "plates/sample/R1-front.png",
+          "bytes": 3868,
+          "status": 200
+        },
+        {
+          "file": "R2-front.png",
+          "url": "plates/sample/R2-front.png",
+          "bytes": 5011,
+          "status": 200
+        }
+      ],
+      "plateImageRequests": [
+        "R1-front.png",
+        "R2-front.png"
+      ],
+      "firstClearMs": 585.5,
+      "editionClearMs": 399.20000000298023,
+      "backBytesTransferred": 0
+    },
+    {
+      "name": "C-rapid-race",
+      "pageErrors": [],
+      "plateImageResponses": [
+        {
+          "file": "R1-front.png",
+          "url": "plates/sample/R1-front.png",
+          "bytes": 3868,
+          "status": 200
+        },
+        {
+          "file": "R2-front.png",
+          "url": "plates/sample/R2-front.png",
+          "bytes": 5011,
+          "status": 200
+        },
+        {
+          "file": "R2-back.png",
+          "url": "plates/sample/R2-back.png",
+          "bytes": 5363,
+          "status": 200
+        },
+        {
+          "file": "R1-back.png",
+          "url": "plates/sample/R1-back.png",
+          "bytes": 3803,
+          "status": 200
+        }
+      ],
+      "plateImageRequests": [
+        "R1-front.png",
+        "R2-front.png",
+        "R2-back.png",
+        "R1-back.png"
+      ],
+      "raceFinal": {
+        "doc": "sample-front-R2",
+        "bg": {
+          "rgb": [
+            9,
+            39,
+            51
+          ],
+          "samples": 12
+        },
+        "class": "teal-front",
+        "r2BackArrived": true
+      },
+      "hammerFinal": {
+        "doc": "sample-back-R2",
+        "code": "P79",
+        "bg": {
+          "rgb": [
+            84,
+            35,
+            51
+          ],
+          "samples": 12
+        },
+        "class": "maroon-back",
+        "clearMs": 193.70000000298023
+      }
+    },
+    {
+      "name": "D-audit-single",
+      "pageErrors": [],
+      "plateImageResponses": [
+        {
+          "file": "preview.jpg",
+          "url": "plates/audit/preview.jpg",
+          "bytes": 57355,
+          "status": 200
+        },
+        {
+          "file": "tile-c0-r0.jpg",
+          "url": "plates/audit/tile-c0-r0.jpg",
+          "bytes": 51077,
+          "status": 200
+        },
+        {
+          "file": "tile-c1-r0.jpg",
+          "url": "plates/audit/tile-c1-r0.jpg",
+          "bytes": 49161,
+          "status": 200
+        },
+        {
+          "file": "tile-c2-r0.jpg",
+          "url": "plates/audit/tile-c2-r0.jpg",
+          "bytes": 26252,
+          "status": 200
+        },
+        {
+          "file": "tile-c5-r0.jpg",
+          "url": "plates/audit/tile-c5-r0.jpg",
+          "bytes": 13928,
+          "status": 200
+        },
+        {
+          "file": "tile-c3-r0.jpg",
+          "url": "plates/audit/tile-c3-r0.jpg",
+          "bytes": 14438,
+          "status": 200
+        },
+        {
+          "file": "tile-c4-r0.jpg",
+          "url": "plates/audit/tile-c4-r0.jpg",
+          "bytes": 53468,
+          "status": 200
+        },
+        {
+          "file": "tile-c6-r0.jpg",
+          "url": "plates/audit/tile-c6-r0.jpg",
+          "bytes": 11841,
+          "status": 200
+        },
+        {
+          "file": "tile-c7-r0.jpg",
+          "url": "plates/audit/tile-c7-r0.jpg",
+          "bytes": 17941,
+          "status": 200
+        },
+        {
+          "file": "tile-c0-r1.jpg",
+          "url": "plates/audit/tile-c0-r1.jpg",
+          "bytes": 61632,
+          "status": 200
+        },
+        {
+          "file": "tile-c1-r1.jpg",
+          "url": "plates/audit/tile-c1-r1.jpg",
+          "bytes": 58672,
+          "status": 200
+        },
+        {
+          "file": "tile-c4-r1.jpg",
+          "url": "plates/audit/tile-c4-r1.jpg",
+          "bytes": 51380,
+          "status": 200
+        },
+        {
+          "file": "tile-c3-r1.jpg",
+          "url": "plates/audit/tile-c3-r1.jpg",
+          "bytes": 13927,
+          "status": 200
+        },
+        {
+          "file": "tile-c2-r1.jpg",
+          "url": "plates/audit/tile-c2-r1.jpg",
+          "bytes": 22014,
+          "status": 200
+        },
+        {
+          "file": "tile-c5-r1.jpg",
+          "url": "plates/audit/tile-c5-r1.jpg",
+          "bytes": 13883,
+          "status": 200
+        },
+        {
+          "file": "tile-c6-r1.jpg",
+          "url": "plates/audit/tile-c6-r1.jpg",
+          "bytes": 12191,
+          "status": 200
+        },
+        {
+          "file": "tile-c7-r1.jpg",
+          "url": "plates/audit/tile-c7-r1.jpg",
+          "bytes": 55270,
+          "status": 200
+        }
+      ],
+      "plateImageRequests": [
+        "preview.jpg",
+        "tile-c0-r0.jpg",
+        "tile-c1-r0.jpg",
+        "tile-c2-r0.jpg",
+        "tile-c3-r0.jpg",
+        "tile-c4-r0.jpg",
+        "tile-c5-r0.jpg",
+        "tile-c6-r0.jpg",
+        "tile-c7-r0.jpg",
+        "tile-c0-r1.jpg",
+        "tile-c1-r1.jpg",
+        "tile-c2-r1.jpg",
+        "tile-c3-r1.jpg",
+        "tile-c4-r1.jpg",
+        "tile-c5-r1.jpg",
+        "tile-c6-r1.jpg",
+        "tile-c7-r1.jpg"
+      ],
+      "budget": {
+        "firstClearWaitMs": 580.5,
+        "wallMs": 495,
+        "bytesAtClear": 157593,
+        "fullClearBytes": 527075,
+        "ratioAtClear": 0.299,
+        "networkImageBytesByClearWindow": 157593,
+        "requiredTiles": [
+          "tile-c0-r0.jpg"
+        ],
+        "tabletFit": {
+          "w1024": {
+            "width": 1024,
+            "fitScale": 0.1397,
+            "css": {
+              "w": 572.1875,
+              "h": 351.265625
+            },
+            "codeLastScreenPx": {
+              "w": 24,
+              "h": 24
+            },
+            "serviceMarkScreenPx": {
+              "w": 63,
+              "h": 63
+            }
+          },
+          "w768": {
+            "width": 768,
+            "fitScale": 0.2002,
+            "codeLastScreenH": 35,
+            "serviceMarkScreenH": 90
+          }
+        }
+      }
+    },
+    {
+      "name": "E-audit-pingpong",
+      "pageErrors": [],
+      "plateImageResponses": [
+        {
+          "file": "preview.jpg",
+          "url": "plates/audit/preview.jpg",
+          "bytes": 57355,
+          "status": 200
+        },
+        {
+          "file": "tile-c0-r0.jpg",
+          "url": "plates/audit/tile-c0-r0.jpg",
+          "bytes": 51077,
+          "status": 200
+        },
+        {
+          "file": "tile-c1-r0.jpg",
+          "url": "plates/audit/tile-c1-r0.jpg",
+          "bytes": 49161,
+          "status": 200
+        },
+        {
+          "file": "tile-c7-r1.jpg",
+          "url": "plates/audit/tile-c7-r1.jpg",
+          "bytes": 55270,
+          "status": 200
+        },
+        {
+          "file": "tile-c0-r1.jpg",
+          "url": "plates/audit/tile-c0-r1.jpg",
+          "bytes": 61632,
+          "status": 200
+        },
+        {
+          "file": "tile-c1-r1.jpg",
+          "url": "plates/audit/tile-c1-r1.jpg",
+          "bytes": 58672,
+          "status": 200
+        },
+        {
+          "file": "tile-c6-r0.jpg",
+          "url": "plates/audit/tile-c6-r0.jpg",
+          "bytes": 11841,
+          "status": 200
+        },
+        {
+          "file": "tile-c7-r0.jpg",
+          "url": "plates/audit/tile-c7-r0.jpg",
+          "bytes": 17941,
+          "status": 200
+        },
+        {
+          "file": "tile-c6-r1.jpg",
+          "url": "plates/audit/tile-c6-r1.jpg",
+          "bytes": 12191,
+          "status": 200
+        },
+        {
+          "file": "tile-c5-r0.jpg",
+          "url": "plates/audit/tile-c5-r0.jpg",
+          "bytes": 13928,
+          "status": 200
+        },
+        {
+          "file": "tile-c5-r1.jpg",
+          "url": "plates/audit/tile-c5-r1.jpg",
+          "bytes": 13883,
+          "status": 200
+        },
+        {
+          "file": "tile-c4-r1.jpg",
+          "url": "plates/audit/tile-c4-r1.jpg",
+          "bytes": 51380,
+          "status": 200
+        },
+        {
+          "file": "tile-c4-r0.jpg",
+          "url": "plates/audit/tile-c4-r0.jpg",
+          "bytes": 53468,
+          "status": 200
+        },
+        {
+          "file": "tile-c3-r1.jpg",
+          "url": "plates/audit/tile-c3-r1.jpg",
+          "bytes": 13927,
+          "status": 200
+        },
+        {
+          "file": "tile-c3-r0.jpg",
+          "url": "plates/audit/tile-c3-r0.jpg",
+          "bytes": 14438,
+          "status": 200
+        },
+        {
+          "file": "tile-c2-r0.jpg",
+          "url": "plates/audit/tile-c2-r0.jpg",
+          "bytes": 26252,
+          "status": 200
+        },
+        {
+          "file": "tile-c2-r1.jpg",
+          "url": "plates/audit/tile-c2-r1.jpg",
+          "bytes": 22014,
+          "status": 200
+        }
+      ],
+      "plateImageRequests": [
+        "preview.jpg",
+        "tile-c0-r0.jpg",
+        "tile-c1-r0.jpg",
+        "tile-c7-r1.jpg",
+        "tile-c0-r1.jpg",
+        "tile-c1-r1.jpg",
+        "tile-c6-r0.jpg",
+        "tile-c7-r0.jpg",
+        "tile-c6-r1.jpg",
+        "tile-c5-r0.jpg",
+        "tile-c5-r1.jpg",
+        "tile-c4-r0.jpg",
+        "tile-c4-r1.jpg",
+        "tile-c3-r0.jpg",
+        "tile-c3-r1.jpg",
+        "tile-c2-r0.jpg",
+        "tile-c2-r1.jpg"
+      ],
+      "pingpong": {
+        "legs": [
+          {
+            "leg": "L1-left-first",
+            "target": "code-last",
+            "clearWaitMs": 575.7000000029802,
+            "wallMs": 491,
+            "bytesAtClear": 157593,
+            "newImageRequests": 0,
+            "newImageBytes": 0
+          },
+          {
+            "leg": "R1-right",
+            "target": "service-mark",
+            "clearWaitMs": 1693,
+            "wallMs": 1701,
+            "bytesAtClear": 333167,
+            "newImageRequests": 6,
+            "newAppRequests": 6,
+            "newImageBytes": 217547,
+            "newFiles": [
+              "tile-c7-r1.jpg:55270",
+              "tile-c0-r1.jpg:61632",
+              "tile-c1-r1.jpg:58672",
+              "tile-c6-r0.jpg:11841",
+              "tile-c7-r0.jpg:17941",
+              "tile-c6-r1.jpg:12191"
+            ],
+            "appNewKeys": [
+              "audit-dense/tile-c7-r1.jpg:ok",
+              "audit-dense/tile-c0-r1.jpg:ok",
+              "audit-dense/tile-c1-r1.jpg:ok",
+              "audit-dense/tile-c6-r0.jpg:ok",
+              "audit-dense/tile-c7-r0.jpg:ok",
+              "audit-dense/tile-c6-r1.jpg:ok"
+            ]
+          },
+          {
+            "leg": "L2-left-return",
+            "target": "code-last",
+            "clearWaitMs": 504.19999999552965,
+            "wallMs": 584,
+            "bytesAtClear": 375140,
+            "newImageRequests": 0,
+            "newAppRequests": 0,
+            "newImageBytes": 0,
+            "newFiles": [],
+            "appNewKeys": []
+          },
+          {
+            "leg": "R2-right-return",
+            "target": "service-mark",
+            "clearWaitMs": 501.8999999985099,
+            "wallMs": 531,
+            "bytesAtClear": 375140,
+            "newImageRequests": 0,
+            "newAppRequests": 0,
+            "newImageBytes": 0,
+            "newFiles": [],
+            "appNewKeys": []
+          }
+        ],
+        "dragSweeps": {
+          "right": {
+            "gestures": 1,
+            "centerX": 3513
+          },
+          "left": {
+            "gestures": 4,
+            "centerX": 583
+          }
+        },
+        "cumulativeAppBytes": 593693,
+        "cumulativeAuditBytes": 584430,
+        "cumulativeNetworkImageBytes": 584430,
+        "cumulativeNetworkImageRequests": 17,
+        "cacheSizeAtEnd": 17,
+        "drag": {
+          "rightCacheSize": 11,
+          "leftCacheSize": 17
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "plate-01-front-far.png",
+    "plate-02-back-turned.png",
+    "plate-03-back-R1-clear.png",
+    "plate-04-back-R2-P79.png",
+    "plate-05-front-R2-P19.png",
+    "plate-06-return-front.png",
+    "plate-07-modal-front-R1-P17.png",
+    "plate-08-race-no-stale-front.png",
+    "plate-09-rapid-multi-flip-back-P79.png",
+    "plate-10-audit-left-code-last-clear.png",
+    "plate-11-audit-fit-tablet-1024.png",
+    "plate-12-audit-fit-tablet-768.png",
+    "plate-13-drag-to-right-mark.png",
+    "plate-14-drag-back-to-left-code.png"
+  ]
+}

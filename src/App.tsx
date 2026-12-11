@@ -3,11 +3,18 @@ import { Controller, type Catalog, type ViewSnapshot } from "./core/controller";
 import { telemetry } from "./core/telemetry";
 import { InstrumentPanel } from "./ui/InstrumentPanel";
 import { Guide } from "./ui/Guide";
+import { PlateCloseup } from "./ui/PlateCloseup";
+import { PlateWorkbench } from "./ui/PlateWorkbench";
+import { PlateSession, type PlateFace } from "./plates/PlateSession";
 import { PART_NAMES } from "./core/mesh";
+
+/** The reproduction fixture exposes its nameplate workbench at ?case=4. */
+const PLATE_CASE = new URLSearchParams(window.location.search).get("case") === "4";
 
 export interface TestApi {
   controller: Controller;
   telemetry: typeof telemetry;
+  plate: PlateSession;
   snapshot(): ViewSnapshot;
   catalog(): Catalog | undefined;
   turn(): void;
@@ -47,6 +54,16 @@ export function App() {
   const [bootPhase, setBootPhase] = useState<"loading" | "shell" | "living" | "error">("loading");
   const [panelOpen, setPanelOpen] = useState(true);
   const [, setTelemetryTick] = useState(0);
+  const plateSessionRef = useRef<PlateSession | null>(null);
+  const [plateSession, setPlateSession] = useState<PlateSession | null>(null);
+  const [plateOpen, setPlateOpen] = useState(false);
+  const [plateInitial, setPlateInitial] = useState<{ face: PlateFace }>({ face: "front" });
+
+  const openPlateCloseup = () => {
+    const face = controllerRef.current?.currentPlateFace() ?? "front";
+    setPlateInitial({ face });
+    setPlateOpen(true);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,6 +80,16 @@ export function App() {
       },
     });
     controllerRef.current = controller;
+    // One plate session for the whole kiosk: shared by the modal close-up,
+    // the ?case=4 workbench and the automated test API.
+    const plate = new PlateSession({
+      angleProvider: () => controller.snapshot().angle,
+      onFaceChange: (face) => controller.rotateToFace(face),
+    });
+    plateSessionRef.current = plate;
+    setPlateSession(plate);
+    // Metadata only; no plate image is fetched until a close-up opens.
+    plate.prewarmCatalog();
     void controller.boot().then(() => {
       setCatalog(controller.catalog ?? undefined);
       if (controller.catalog) setBootPhase((p) => (p === "error" ? p : p === "living" ? p : "shell"));
@@ -71,6 +98,7 @@ export function App() {
     window.__pumpTest = {
       controller,
       telemetry,
+      plate,
       snapshot: () => controller.snapshot(),
       catalog: () => controller.catalog,
       turn: () => controller.nudge(Math.PI * 0.2),
@@ -81,6 +109,9 @@ export function App() {
     };
     return () => {
       unsub();
+      plate.dispose();
+      plateSessionRef.current = null;
+      setPlateSession(null);
       controller.dispose();
       delete window.__pumpTest;
     };
@@ -122,8 +153,14 @@ export function App() {
               </strong>
               <span className="muted" data-testid="parts-line">{view.displayed.partNames.join(" · ")}</span>
               {view.selectedPart && (
-                <span className="selected-chip" data-testid="selected-part">
-                  已选零件 · {PART_NAMES[view.selectedPart] ?? "未知"}
+                <span className="selected-chip-row">
+                  <span className="selected-chip" data-testid="selected-part">
+                    已选零件 · {PART_NAMES[view.selectedPart] ?? "未知"}
+                  </span>
+                  {view.selectedPart === 7 && !PLATE_CASE && (
+                    <button type="button" className="chip-action" data-testid="plate-open-pick"
+                      onClick={openPlateCloseup}>放大铭牌特写</button>
+                  )}
                 </span>
               )}
             </div>
@@ -143,7 +180,14 @@ export function App() {
           onStep={(step) => controllerRef.current?.setStep(step)}
           onSelectPump={(id) => controllerRef.current?.selectPump(id)}
           onNudge={(delta) => controllerRef.current?.nudge(delta)}
+          onFace={(face) => controllerRef.current?.rotateToFace(face)}
+          onOpenPlate={openPlateCloseup}
+          showPlateEntry={!PLATE_CASE}
         />
+
+        {PLATE_CASE && plateSession && (
+          <PlateWorkbench session={plateSession} />
+        )}
       </section>
 
       {exhibit && (
@@ -183,6 +227,14 @@ export function App() {
           <h2>展品无法启动</h2>
           <p>{error}</p>
         </div>
+      )}
+
+      {plateOpen && plateSession && !PLATE_CASE && (
+        <PlateCloseup
+          session={plateSession}
+          initial={plateInitial}
+          onClose={() => setPlateOpen(false)}
+        />
       )}
     </main>
   );

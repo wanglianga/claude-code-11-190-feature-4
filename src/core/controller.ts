@@ -98,6 +98,7 @@ export class Controller {
   private detailInFlight = false;
   private drag: { lastX: number; lastT: number } | undefined;
   private velocity = 0;
+  private angleTween: { from: number; to: number; start: number; duration: number } | undefined;
   private turnStartAngle: number | undefined;
   private turnDoor = false;
   private turnProgress = 0;
@@ -435,6 +436,31 @@ export class Controller {
 
   nudge(delta: number) { this.addAngle(delta); }
 
+  /**
+   * Smoothly turn the desk to a nameplate face: front = angle 0 (plate side
+   * toward the +Z camera), back = angle PI. Picks the shortest equivalent
+   * revolution so the turn never spins the long way around.
+   */
+  rotateToFace(face: "front" | "back", duration = 680) {
+    if (!this.renderer) return;
+    const TAU = Math.PI * 2;
+    const norm = ((this.angle % TAU) + TAU) % TAU;
+    const base = this.angle - norm; // nearest 2π multiple at/below angle
+    const candidates = face === "front"
+      ? [base, base + TAU]
+      : [base + Math.PI, base - Math.PI];
+    const target = candidates.reduce((best, candidate) =>
+      Math.abs(candidate - this.angle) < Math.abs(best - this.angle) ? candidate : best, candidates[0]);
+    this.velocity = 0;
+    this.angleTween = { from: this.angle, to: target, start: performance.now(), duration };
+  }
+
+  /** Which plate face the camera currently faces (front near 0°, back near 180°). */
+  currentPlateFace(): "front" | "back" {
+    const norm = this.snapshot().angle;
+    return Math.cos(norm) >= 0 ? "front" : "back";
+  }
+
   /** Test/automation helper: set the absolute turntable angle. */
   setAngle(angle: number) {
     if (this.turnStartAngle === undefined) {
@@ -460,6 +486,7 @@ export class Controller {
     canvas.addEventListener("pointerdown", (event) => {
       this.drag = { lastX: event.clientX, lastT: performance.now() };
       this.velocity = 0;
+      this.angleTween = undefined;
       try { canvas.setPointerCapture(event.pointerId); } catch { /* ignore */ }
       this.interaction = "拖动旋转";
     });
@@ -532,6 +559,17 @@ export class Controller {
     const speed = this.request ? 2.4 : 4.0;
     this.guardOpen += (t - this.guardOpen) * Math.min(1, dt * speed);
     if (Math.abs(t - this.guardOpen) < 0.001) this.guardOpen = t;
+    if (this.angleTween) {
+      const tw = this.angleTween;
+      const p = Math.min(1, (performance.now() - tw.start) / tw.duration);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      this.angle = tw.from + (tw.to - tw.from) * e;
+      if (p >= 1) {
+        this.angle = tw.to;
+        this.angleTween = undefined;
+      }
+      this.notify();
+    }
     if (this.drag === undefined && Math.abs(this.velocity) > 0.001) {
       this.addAngle(this.velocity * dt);
       this.velocity *= Math.pow(0.02, dt);

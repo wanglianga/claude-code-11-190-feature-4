@@ -4,6 +4,12 @@
 
 共 29 项检查，失败 **0** 项。
 
+> 铭牌特写（随视角两面/两版、瓦片预算、防旧图、两端往返）的专项验收见
+> [`plate-verification-summary.md`](./plate-verification-summary.md) 与
+> [`plate-verification.json`](./plate-verification.json)（41/41）。
+> 铭牌功能合入后的最终构建上，本套件已于 2026-12-11 复跑通过 29/29
+> （最新机器可读结果见 `verification.json`，首帧 817 ms）。
+
 | # | 检查项 | 结果 | 实测 |
 |---|---|---|---|
 | 1 | 首帧 < 1.5s（5 Mbps / 100 ms，从导航开始） | ✅ PASS | 704 ms |

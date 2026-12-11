@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "generator": "tools/make_plate_assets.py",
+  "encoding": "Tile rects are in source image pixels; tile URLs are relative to the site root. fullClearBytes is the sum of all full-resolution tile bodies (the complete clear image through the tile pipeline).",
+  "documents": [
+    {
+      "id": "sample-front-R1",
+      "kind": "sample",
+      "component": "叶轮护罩铭牌",
+      "partId": 7,
+      "side": "front",
+      "edition": "R1",
+      "title": "正面铭牌 · R1 版",
+      "code": "P17",
+      "lastGlyph": "7",
+      "width": 544,
+      "height": 164,
+      "fullClearBytes": 3868,
+      "tiles": [
+        {
+          "url": "plates/sample/R1-front.png",
+          "x": 0,
+          "y": 0,
+          "w": 544,
+          "h": 164,
+          "bytes": 3868,
+          "sha256": "55a68c72a67b8ace90fbbcc6b5e9c9db1aa4325f2b1e126ca836d08445bf7c76"
+        }
+      ],
+      "targets": [
+        {
+          "id": "code-last",
+          "label": "编号末位",
+          "expect": "7",
+          "rect": {
+            "x": 172,
+            "y": 32,
+            "w": 66,
+            "h": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample-front-R2",
+      "kind": "sample",
+      "component": "叶轮护罩铭牌",
+      "partId": 7,
+      "side": "front",
+      "edition": "R2",
+      "title": "正面铭牌 · R2 版",
+      "code": "P19",
+      "lastGlyph": "9",
+      "width": 544,
+      "height": 164,
+      "fullClearBytes": 5011,
+      "tiles": [
+        {
+          "url": "plates/sample/R2-front.png",
+          "x": 0,
+          "y": 0,
+          "w": 544,
+          "h": 164,
+          "bytes": 5011,
+          "sha256": "34ea9e98be2e672054ab65766ec2174ecf0b47a2f0a3d1a7b0f05572f2ae4bec"
+        }
+      ],
+      "targets": [
+        {
+          "id": "code-last",
+          "label": "编号末位",
+          "expect": "9",
+          "rect": {
+            "x": 172,
+            "y": 32,
+            "w": 66,
+            "h": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample-back-R1",
+      "kind": "sample",
+      "component": "叶轮护罩铭牌",
+      "partId": 7,
+      "side": "back",
+      "edition": "R1",
+      "title": "背面铭牌 · R1 版",
+      "code": "P71",
+      "lastGlyph": "1",
+      "width": 544,
+      "height": 164,
+      "fullClearBytes": 3803,
+      "tiles": [
+        {
+          "url": "plates/sample/R1-back.png",
+          "x": 0,
+          "y": 0,
+          "w": 544,
+          "h": 164,
+          "bytes": 3803,
+          "sha256": "025f6d31ae5032d5d485cd3c2d82d15b6a8bc673dd203064215f5ca772c00bc6"
+        }
+      ],
+      "targets": [
+        {
+          "id": "code-last",
+          "label": "编号末位",
+          "expect": "1",
+          "rect": {
+            "x": 176,
+            "y": 32,
+            "w": 58,
+            "h": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample-back-R2",
+      "kind": "sample",
+      "component": "叶轮护罩铭牌",
+      "partId": 7,
+      "side": "back",
+      "edition": "R2",
+      "title": "背面铭牌 · R2 版",
+      "code": "P79",
+      "lastGlyph": "9",
+      "width": 544,
+      "height": 164,
+      "fullClearBytes": 5363,
+      "tiles": [
+        {
+          "url": "plates/sample/R2-back.png",
+          "x": 0,
+          "y": 0,
+          "w": 544,
+          "h": 164,
+          "bytes": 5363,
+          "sha256": "02be8f2a8066dea6509dc58274dce275d1a251c61f3048e2da8985924329e2e0"
+        }
+      ],
+      "targets": [
+        {
+          "id": "code-last",
+          "label": "编号末位",
+          "expect": "9",
+          "rect": {
+            "x": 172,
+            "y": 32,
+            "w": 66,
+            "h": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "audit-dense",
+      "kind": "audit",
+      "component": "叶轮护罩铭牌 · 合成验收大图",
+      "partId": 7,
+      "side": "audit",
+      "edition": "AUDIT",
+      "title": "合成密集铭牌（两端目标 · 4096×1024）",
+      "code": "P17",
+      "lastGlyph": "7",
+      "width": 4096,
+      "height": 1024,
+      "preview": {
+        "url": "plates/audit/preview.jpg",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 320,
+        "bytes": 57355
+      },
+      "fullClearBytes": 527075,
+      "masterBytes": 308781,
+      "fullJpgBytes": 583944,
+      "grid": {
+        "cols": 8,
+        "rows": 2,
+        "tile": 512
+      },
+      "tiles": [
+        {
+          "url": "plates/audit/tile-c0-r0.jpg",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 51077,
+          "sha256": "d7c8b87cc5619429bc9a00ab772c91c6201c8ac59bdfb5317a66d171bd06f179"
+        },
+        {
+          "url": "plates/audit/tile-c1-r0.jpg",
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 49161,
+          "sha256": "244ff2da194464f9eb67375a614bf82c6497658ec8f50852154af8b0e25d4389"
+        },
+        {
+          "url": "plates/audit/tile-c2-r0.jpg",
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 26252,
+          "sha256": "5b72b26d1e048f9a69399e5e15ceb1e7d7b21584e67026774618db5c71661726"
+        },
+        {
+          "url": "plates/audit/tile-c3-r0.jpg",
+          "x": 1536,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 14438,
+          "sha256": "d81846ca66629f92e0187202ab7c1e84a29bb8fcf61ce6fce96091d9be7447dd"
+        },
+        {
+          "url": "plates/audit/tile-c4-r0.jpg",
+          "x": 2048,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 53468,
+          "sha256": "8cf4a160125450cf22fd440a7c26d9e962dbefed80cb2b3dcfcf0a5f37138889"
+        },
+        {
+          "url": "plates/audit/tile-c5-r0.jpg",
+          "x": 2560,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 13928,
+          "sha256": "863f19caf06596a47213c1955ba839080910e82d8094fdf6ecad64c163ba5e49"
+        },
+        {
+          "url": "plates/audit/tile-c6-r0.jpg",
+          "x": 3072,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 11841,
+          "sha256": "654b4b237a77c5a6193ab3177d31744513def30fbf6ddb95cfb7a6637e14a1bc"
+        },
+        {
+          "url": "plates/audit/tile-c7-r0.jpg",
+          "x": 3584,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bytes": 17941,
+          "sha256": "168b4462c264c86181216a3139ccb2ebcd6427eda6cb2715ab2530c73f87e068"
+        },
+        {
+          "url": "plates/audit/tile-c0-r1.jpg",
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 61632,
+          "sha256": "22756c47c800c22a34b0b49a7c5277e16b5b75718305e6301b23d67ddc0aa1b5"
+        },
+        {
+          "url": "plates/audit/tile-c1-r1.jpg",
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 58672,
+          "sha256": "691da9a3970ea14230d11dcbb8538b62b5e445a3e50ac9b6fa9fe6800af9001d"
+        },
+        {
+          "url": "plates/audit/tile-c2-r1.jpg",
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 22014,
+          "sha256": "f44a9a4e851dd7ce93ffaf72e6fe6f44ec11b3e32211c4cad6a072c72d7c260f"
+        },
+        {
+          "url": "plates/audit/tile-c3-r1.jpg",
+          "x": 1536,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 13927,
+          "sha256": "55f99d9fae990cec27562a4e0fd39958fce2cb00058163125e4d2154d57578df"
+        },
+        {
+          "url": "plates/audit/tile-c4-r1.jpg",
+          "x": 2048,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 51380,
+          "sha256": "5724a8aaade6fb620f7fca72343cf2356aa66665b09f2848a28a154b6a00f5cc"
+        },
+        {
+          "url": "plates/audit/tile-c5-r1.jpg",
+          "x": 2560,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 13883,
+          "sha256": "c911abbc983ae234c8ea8edc1782d533364b96244f99ad64d884f368657b7de7"
+        },
+        {
+          "url": "plates/audit/tile-c6-r1.jpg",
+          "x": 3072,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 12191,
+          "sha256": "3c3eec0213a7ecd268e34d884580248b407d151d2821263ea38fce82c22e7b51"
+        },
+        {
+          "url": "plates/audit/tile-c7-r1.jpg",
+          "x": 3584,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "bytes": 55270,
+          "sha256": "c86bd9c55736b27e3c2492c3bdb6ce5e56d9e2cbeb05e131143ff34ee7335f9b"
+        }
+      ],
+      "targets": [
+        {
+          "id": "code-last",
+          "label": "编号末位（左端）",
+          "expect": "7",
+          "rect": {
+            "x": 310,
+            "y": 240,
+            "w": 169,
+            "h": 174
+          },
+          "tileCol": 0,
+          "tileRow": 0
+        },
+        {
+          "id": "service-mark",
+          "label": "检修标记（右端）",
+          "expect": "检修合格",
+          "rect": {
+            "x": 3612,
+            "y": 536,
+            "w": 448,
+            "h": 448
+          },
+          "tileCol": 7,
+          "tileRow": 1
+        }
+      ]
+    }
+  ]
+}

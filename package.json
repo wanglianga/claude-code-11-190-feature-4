@@ -9,7 +9,10 @@
     "bake": "node tools/bake-assets.mjs",
     "start": "node tools/serve.mjs",
     "typecheck": "tsc --noEmit",
-    "verify": "node tests/verify.mjs"
+    "bake:plates": ".venv/bin/python tools/make_plate_assets.py",
+    "verify": "node tests/verify.mjs",
+    "verify:plates": "node tests/verify-plates.mjs",
+    "verify:all": "node tests/verify.mjs && node tests/verify-plates.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.4.1",
